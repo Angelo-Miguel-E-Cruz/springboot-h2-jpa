@@ -6,10 +6,10 @@ import jakarta.annotation.Nonnull;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.UUID;
 
 @RestController
 public class EMSController {
@@ -23,5 +23,15 @@ public class EMSController {
     @PostMapping("/add")
     public ResponseEntity<String> addEmployee(@Valid @Nonnull @RequestBody Employee employee){
         return emsServices.addEmployee(employee);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<Employee>> viewAllEmployees(){
+        return emsServices.viewAllEmployees();
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Employee> viewEmployeeByID(@PathVariable UUID id){
+        return emsServices.viewEmployeeByID(id);
     }
 }

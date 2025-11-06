@@ -7,6 +7,9 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+import java.util.UUID;
+
 @Service
 public class EMSServices {
     private final EMSDataAccessServices emsDataAccessServices;
@@ -18,5 +21,13 @@ public class EMSServices {
 
     public ResponseEntity<String> addEmployee(Employee employee){
         return emsDataAccessServices.addNewEmployee(employee);
+    }
+
+    public ResponseEntity<List<Employee>> viewAllEmployees(){
+        return emsDataAccessServices.viewAllEmployees();
+    }
+
+    public ResponseEntity<Employee> viewEmployeeByID(UUID id){
+        return emsDataAccessServices.viewEmployeebyID(id);
     }
 }

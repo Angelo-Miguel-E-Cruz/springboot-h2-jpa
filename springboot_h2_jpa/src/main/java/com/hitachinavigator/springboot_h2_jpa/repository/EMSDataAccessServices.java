@@ -20,12 +20,17 @@ public class EMSDataAccessServices implements EMSDAO {
 
     @Override
     public ResponseEntity<List<Employee>> viewAllEmployees() {
-        return null;
+        if (employees.isEmpty()) return ResponseEntity.notFound().build();
+        return ResponseEntity.ok(employees);
     }
 
     @Override
     public ResponseEntity<Employee> viewEmployeebyID(UUID id) {
-        return null;
+        var employee = employees.stream().filter(emp -> emp.getId().equals(id)).findFirst()
+                        .orElse(null);
+
+        if (employee == null) return ResponseEntity.notFound().build();
+        return ResponseEntity.ok(employee);
     }
 
     @Override
