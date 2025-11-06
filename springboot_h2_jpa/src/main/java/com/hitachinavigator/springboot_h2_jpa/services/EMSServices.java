@@ -3,40 +3,77 @@ package com.hitachinavigator.springboot_h2_jpa.services;
 import com.hitachinavigator.springboot_h2_jpa.dto.EmployeeDTO;
 import com.hitachinavigator.springboot_h2_jpa.models.Employee;
 import com.hitachinavigator.springboot_h2_jpa.repository.EMSDataAccessServices;
+import com.hitachinavigator.springboot_h2_jpa.repository.EMSRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
 public class EMSServices {
-    private final EMSDataAccessServices emsDataAccessServices;
+
+    private final EMSRepository emsRepository;
 
     @Autowired
-    public EMSServices(@Qualifier("dao") EMSDataAccessServices emsDataAccessServices) {
-        this.emsDataAccessServices = emsDataAccessServices;
+    public EMSServices(@Qualifier("h2") EMSRepository emsRepository) {
+        this.emsRepository = emsRepository;
     }
 
     public ResponseEntity<String> addEmployee(Employee employee){
-        return emsDataAccessServices.addNewEmployee(employee);
+        emsRepository.save(employee);
+        return ResponseEntity.ok("Employee added successfully!");
     }
 
-    public ResponseEntity<List<Employee>> viewAllEmployees(){
-        return emsDataAccessServices.viewAllEmployees();
+    public ResponseEntity<?> viewAllEmployees() {
+        List<Employee> employees = emsRepository.findAll();
+
+        if (employees.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No employees found.");
+        }
+
+        return ResponseEntity.ok(employees);
     }
 
-    public ResponseEntity<Employee> viewEmployeeByID(UUID id){
-        return emsDataAccessServices.viewEmployeebyID(id);
+    public ResponseEntity<?> viewEmployeeByID(UUID id){
+        var employee = emsRepository.findById(id).orElse(null);
+
+        if (employee == null) return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Employee not found.");
+        return new ResponseEntity<>(employee, HttpStatus.OK);
     }
 
     public ResponseEntity<String> updateEmployeeRecords(UUID id, EmployeeDTO newRecord){
-        return emsDataAccessServices.updateEmployeeRecords(id, newRecord);
+        Optional<Employee> oldRecord = emsRepository.findById(id);
+
+        if (oldRecord.isEmpty()){
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Employee not found.");
+        }
+
+        Employee newEmployee = oldRecord.get();
+
+        if (newRecord.getName() != null && !newRecord.getName().isBlank())
+            newEmployee.setName(newRecord.getName());
+
+        if (newRecord.getRole() != null && !newRecord.getRole().isBlank())
+            newEmployee.setRole(newRecord.getRole());
+
+        emsRepository.save(newEmployee);
+
+        return ResponseEntity.ok("Employee record updated successfully!");
     }
 
     public ResponseEntity<String> deleteEmployeeByID(UUID id){
-        return emsDataAccessServices.deleteEmployeeByID(id);
+        Optional<Employee> oldRecord = emsRepository.findById(id);
+
+        if (oldRecord.isEmpty()){
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Employee not found.");
+        }
+
+        emsRepository.deleteById(id);
+        return ResponseEntity.ok("Employee deleted successfully!");
     }
 }

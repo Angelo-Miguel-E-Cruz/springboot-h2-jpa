@@ -27,12 +27,12 @@ public class EMSController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Employee>> viewAllEmployees(){
+    public ResponseEntity<?> viewAllEmployees(){
         return emsServices.viewAllEmployees();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Employee> viewEmployeeByID(@PathVariable UUID id){
+    public ResponseEntity<?> viewEmployeeByID(@PathVariable UUID id){
         return emsServices.viewEmployeeByID(id);
     }
 
