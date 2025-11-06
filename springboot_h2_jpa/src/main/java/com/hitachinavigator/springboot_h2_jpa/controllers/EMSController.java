@@ -27,8 +27,8 @@ public class EMSController {
     }
 
     @GetMapping
-    public ResponseEntity<?> viewAllEmployees(){
-        return emsServices.viewAllEmployees();
+    public ResponseEntity<?> viewAllEmployees(@RequestParam(required = false, defaultValue = "") String sort){
+        return emsServices.viewAllEmployees(sort);
     }
 
     @GetMapping("/{id}")

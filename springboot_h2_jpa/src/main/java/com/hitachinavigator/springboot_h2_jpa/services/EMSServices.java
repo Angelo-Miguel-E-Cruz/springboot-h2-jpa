@@ -2,16 +2,17 @@ package com.hitachinavigator.springboot_h2_jpa.services;
 
 import com.hitachinavigator.springboot_h2_jpa.dto.EmployeeDTO;
 import com.hitachinavigator.springboot_h2_jpa.models.Employee;
-import com.hitachinavigator.springboot_h2_jpa.repository.EMSDataAccessServices;
 import com.hitachinavigator.springboot_h2_jpa.repository.EMSRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 
 @Service
@@ -29,8 +30,13 @@ public class EMSServices {
         return ResponseEntity.ok("Employee added successfully!");
     }
 
-    public ResponseEntity<?> viewAllEmployees() {
-        List<Employee> employees = emsRepository.findAll();
+    public ResponseEntity<?> viewAllEmployees(String sort) {
+        List<Employee> employees;
+
+        if (Set.of("name", "role").contains(sort))
+            employees = emsRepository.findAll(Sort.by(sort));
+        else
+            employees =  emsRepository.findAll();
 
         if (employees.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No employees found.");
