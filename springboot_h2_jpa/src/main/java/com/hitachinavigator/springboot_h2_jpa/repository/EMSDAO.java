@@ -19,5 +19,5 @@ public interface EMSDAO {
 
     ResponseEntity<String> updateEmployeeRecords(UUID id, EmployeeDTO newRecord);
 
-    ResponseEntity<String> deleteEmplyeeByID(UUID id);
+    ResponseEntity<String> deleteEmployeeByID(UUID id);
 }

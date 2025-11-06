@@ -40,4 +40,9 @@ public class EMSController {
     public ResponseEntity<String> updateEmployeeRecords(@PathVariable UUID id, @RequestBody EmployeeDTO newRecord){
         return emsServices.updateEmployeeRecords(id, newRecord);
     }
+
+    @DeleteMapping("/remove/{id}")
+    public ResponseEntity<String> deleteEmployeeByID(@PathVariable UUID id){
+        return emsServices.deleteEmployeeByID(id);
+    }
 }

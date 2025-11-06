@@ -2,6 +2,7 @@ package com.hitachinavigator.springboot_h2_jpa.repository;
 
 import com.hitachinavigator.springboot_h2_jpa.dto.EmployeeDTO;
 import com.hitachinavigator.springboot_h2_jpa.models.Employee;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Repository;
 
@@ -57,13 +58,22 @@ public class EMSDataAccessServices implements EMSDAO {
                     employees.set(updateIdx, new Employee(id, newRecord.getName(), newRecord.getRole()));
 
                 return ResponseEntity.ok("Employee record changed successfully!");
-            } else return ResponseEntity.notFound().build();
+            } else return new ResponseEntity<>("Employee not in database.", HttpStatus.NOT_FOUND);
 
-        } else return ResponseEntity.notFound().build();
+        } else return new ResponseEntity<>("Unknown error occurred.", HttpStatus.BAD_REQUEST);
     }
 
     @Override
-    public ResponseEntity<String> deleteEmplyeeByID(UUID id) {
-        return null;
+    public ResponseEntity<String> deleteEmployeeByID(UUID id) {
+        Optional<Employee> foundEmployee = findEmployeeByID(id);
+
+        if (foundEmployee.isPresent()){
+            Employee employee = foundEmployee.get();
+            int updateIdx = employees.indexOf(employee);
+            if (updateIdx >= 0){
+                employees.remove(updateIdx);
+                return ResponseEntity.ok("Employee deleted successfully!");
+            } else return new ResponseEntity<>("Employee not in database.", HttpStatus.NOT_FOUND);
+        } else return new ResponseEntity<>("Unknown error occurred.", HttpStatus.BAD_REQUEST);
     }
 }

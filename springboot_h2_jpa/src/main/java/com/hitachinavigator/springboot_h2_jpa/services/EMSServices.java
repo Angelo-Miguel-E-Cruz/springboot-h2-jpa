@@ -35,4 +35,8 @@ public class EMSServices {
     public ResponseEntity<String> updateEmployeeRecords(UUID id, EmployeeDTO newRecord){
         return emsDataAccessServices.updateEmployeeRecords(id, newRecord);
     }
+
+    public ResponseEntity<String> deleteEmployeeByID(UUID id){
+        return emsDataAccessServices.deleteEmployeeByID(id);
+    }
 }
