@@ -12,9 +12,10 @@ public class Employee {
     @NotBlank
     private String role;
 
-    public Employee(@JsonProperty("name") String name,
+    public Employee(UUID id,
+                    @JsonProperty("name") String name,
                     @JsonProperty("role") String role){
-        this.id = UUID.randomUUID();
+        this.id = id;
         this.name = name;
         this.role = role;
     }

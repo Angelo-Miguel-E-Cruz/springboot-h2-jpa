@@ -1,5 +1,6 @@
 package com.hitachinavigator.springboot_h2_jpa.services;
 
+import com.hitachinavigator.springboot_h2_jpa.dto.EmployeeDTO;
 import com.hitachinavigator.springboot_h2_jpa.models.Employee;
 import com.hitachinavigator.springboot_h2_jpa.repository.EMSDataAccessServices;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,5 +30,9 @@ public class EMSServices {
 
     public ResponseEntity<Employee> viewEmployeeByID(UUID id){
         return emsDataAccessServices.viewEmployeebyID(id);
+    }
+
+    public ResponseEntity<String> updateEmployeeRecords(UUID id, EmployeeDTO newRecord){
+        return emsDataAccessServices.updateEmployeeRecords(id, newRecord);
     }
 }

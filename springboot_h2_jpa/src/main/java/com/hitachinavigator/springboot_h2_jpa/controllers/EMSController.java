@@ -1,5 +1,6 @@
 package com.hitachinavigator.springboot_h2_jpa.controllers;
 
+import com.hitachinavigator.springboot_h2_jpa.dto.EmployeeDTO;
 import com.hitachinavigator.springboot_h2_jpa.models.Employee;
 import com.hitachinavigator.springboot_h2_jpa.services.EMSServices;
 import jakarta.annotation.Nonnull;
@@ -33,5 +34,10 @@ public class EMSController {
     @GetMapping("/{id}")
     public ResponseEntity<Employee> viewEmployeeByID(@PathVariable UUID id){
         return emsServices.viewEmployeeByID(id);
+    }
+
+    @PutMapping("/update/{id}")
+    public ResponseEntity<String> updateEmployeeRecords(@PathVariable UUID id, @RequestBody EmployeeDTO newRecord){
+        return emsServices.updateEmployeeRecords(id, newRecord);
     }
 }

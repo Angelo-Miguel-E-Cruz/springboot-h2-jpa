@@ -1,9 +1,11 @@
 package com.hitachinavigator.springboot_h2_jpa.repository;
 
+import com.hitachinavigator.springboot_h2_jpa.dto.EmployeeDTO;
 import com.hitachinavigator.springboot_h2_jpa.models.Employee;
 import org.springframework.http.ResponseEntity;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 public interface EMSDAO {
@@ -13,7 +15,9 @@ public interface EMSDAO {
 
     ResponseEntity<Employee> viewEmployeebyID(UUID id);
 
-    ResponseEntity<String> updateEmployeeRecords(UUID id, Employee newRecord);
+    Optional<Employee> findEmployeeByID(UUID id);
+
+    ResponseEntity<String> updateEmployeeRecords(UUID id, EmployeeDTO newRecord);
 
     ResponseEntity<String> deleteEmplyeeByID(UUID id);
 }
